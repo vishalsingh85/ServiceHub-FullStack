@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}User Dashboard - ServiceHub{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<nav class="dashboard-navbar">
+    <div class="logo">ServiceHub</div>
+    <div class="user-info">
+        {% if user_image %}
+            <img src="{{ url_for('static', filename='uploads/' ~ user_image) }}" alt="Profile">
+        {% else %}
+            <img src="{{ url_for('static', filename='images/default-user.png') }}" alt="Default">
+        {% endif %}
+        <span class="user-welcome">Welcome, {{ user_name }}</span>
+    </div>
+    <div class="nav-links">
+        <a href="#hero">🏠 Home</a>
+        <a href="#services">🛠️ Services</a>
+        <a href="{{ url_for('mybooking') }}">📋 My Booking</a>
+        <a href="{{ url_for('cart') }}">🛒 Cart</a>
+        <a href="#" onclick="openProfilePopup()">👤 Profile</a>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+<section class="hero-section" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content animate-fade-in">
+        <h1>Empowering Local Services</h1>
+        <p>Discover tailored services from skilled professionals around you.</p>
+    </div>
+</section>
+
+<section class="services-section" id="services">
+    <h2 class="animate-slide-up">Available Services</h2>
+    {% for service in services %}
+    <div class="service-card animate-fade-in">
+        <img src="{{ url_for('static', filename='uploads/' ~ service.image) }}" alt="Service Image">
+        <div class="rating-info">
+            {% if avg_ratings[service.id] %}
+                <div class="rating-value">★ {{ avg_ratings[service.id] }} / 5</div>
+                <div class="rating-text">Avg Rating</div>
+            {% else %}
+                <div class="rating-text">No rating yet</div>
+            {% endif %}
+        </div>
+        <div class="service-details">
+            <h3>{{ service.title }}</h3>
+            <p><strong>Description:</strong> {{ service.description }}</p>
+            <p><strong>Category:</strong> {{ service.category }}</p>
+            <p><strong>Price:</strong> ₹{{ service.price }}</p>
+            <p><strong>Duration:</strong> {{ service.duration }} mins</p>
+            <p><strong>Available Days:</strong> {{ service.days_available }}</p>
+            <form method="POST" action="{{ url_for('add_to_cart', service_id=service.id) }}">
+                <button type="submit" class="btn book-btn">Add to Cart 🛒</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+</section>
+
+<footer class="footer" id="contact">
+    <p>Need help? Contact us at <strong>support@servicehub.com</strong></p>
+</footer>
+
+<div id="profilePopup" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeProfilePopup()">×</span>
+        <h4>Edit Profile</h4>
+        <form method="POST" action="{{ url_for('update_profile') }}" enctype="multipart/form-data">
+            <label>Full Name</label>
+            <input type="text" name="name" value="{{ user_name }}" required>
+            <label>Date of Birth</label>
+            <input type="date" name="dob" value="{{ user_dob }}" required>
+            <label>Lives In (Nearby Place)</label>
+            <input type="text" name="address" value="{{ user_address }}" required>
+            <label>Phone Number</label>
+            <input type="text" name="phone" value="{{ user_phone }}" required>
+            <label>Profile Picture</label>
+            <input type="file" name="profile_pic" accept="image/*">
+            <button type="submit">Save Changes</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function openProfilePopup() {
+    document.getElementById('profilePopup').style.display = 'flex';
+}
+function closeProfilePopup() {
+    document.getElementById('profilePopup').style.display = 'none';
+}
+window.onclick = function(event) {
+    if (event.target.id === "profilePopup") closeProfilePopup();
+};
+document.addEventListener('keydown', function (event) {
+    if (event.key === "Escape") closeProfilePopup();
+});
+</script>
+{% endblock %}

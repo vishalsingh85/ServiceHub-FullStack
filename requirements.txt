@@ -1,0 +1,8 @@
+Flask
+gunicorn
+Flask-Mail
+mysql-connector-python
+Werkzeug
+requests
+qrcode
+livereload

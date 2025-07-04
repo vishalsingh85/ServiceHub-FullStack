@@ -1,0 +1,265 @@
+{% extends 'base.html' %}
+
+{% block title %}My Cart - ServiceHub{% endblock %}
+
+{% block styles %}
+<style>
+/* Animations */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeInDown 0.6s ease;
+}
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #e0f7fa,  #e0f7fa);
+}
+
+/* Navbar */
+.cart-navbar {
+  background: linear-gradient(90deg, #00C4FF, #007bff);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 2rem;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.cart-logo {
+  font-size: 1.6rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.cart-logo span {
+  font-size: 1.4rem;
+}
+
+.cart-navbar .nav-links {
+  display: flex;
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.cart-navbar .nav-links a {
+  position: relative;
+  font-weight: 600;
+  color: white;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+  padding-bottom: 2px;
+}
+
+.cart-navbar .nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background-color: white;
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.cart-navbar .nav-links a:hover::after {
+  width: 100%;
+}
+
+.cart-navbar .nav-links a:hover {
+  color: white;
+}
+
+.logout-btn {
+  background: #ff4757;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: bold;
+  color: white !important;
+  transition: background 0.3s ease;
+}
+.logout-btn:hover {
+  background: #e63946;
+}
+
+/* Cart Layout */
+.cart-container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 1rem;
+  font-family: 'Segoe UI', sans-serif;
+}
+.cart-title {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+.cart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.cart-item {
+  display: flex;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+.cart-item:hover {
+  transform: scale(1.01);
+}
+.cart-item img {
+  width: 180px;
+  height: auto;
+  object-fit: cover;
+}
+.item-details {
+  padding: 1rem;
+  flex-grow: 1;
+}
+.item-details h3 {
+  margin-top: 0;
+  color: #007bff;
+}
+.btn-remove {
+  background: #ff4d4d;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.btn-remove:hover {
+  background: #d93636;
+}
+
+/* Summary */
+.cart-summary {
+  background: #f1f8ff;
+  border-left: 4px solid #007bff;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  border-radius: 10px;
+  text-align: center;
+}
+.cart-summary span {
+  font-size: 0.85rem;
+  color: gray;
+}
+.summary-actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn-secondary {
+  background: transparent;
+  color: #007bff;
+  border: 2px solid #007bff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+.btn-secondary:hover {
+  background: #007bff;
+  color: white;
+}
+.btn-primary {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.btn-primary:hover {
+  background: #005fc1;
+}
+
+/* Empty Cart */
+.empty-cart {
+  text-align: center;
+  margin-top: 3rem;
+}
+.empty-cart p {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Navigation Bar -->
+<nav class="cart-navbar">
+  <div class="cart-logo">🔧 <span>ServiceHub</span></div>
+  <div class="nav-links">
+      <a href="{{ url_for('user_dashboard') }}#hero">🏠 Home</a>
+      <a href="{{ url_for('user_dashboard') }}#services">🛠️ Services</a>
+      <a href="{{ url_for('mybooking') }}">📋 My Booking</a>
+      <a href="{{ url_for('cart') }}">🛒 Cart</a>
+      <a href="{{ url_for('user_dashboard') }}#profile" onclick="openProfilePopup()">👤 Profile</a>
+      <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+  </div>
+</nav>
+
+<!-- Cart Section -->
+<section class="cart-container fade-in">
+  <h2 class="cart-title">🛒 Your Cart</h2>
+
+  {% if services %}
+  <div class="cart-list">
+    {% set total = 0 %}
+    {% for service in services %}
+    {% set total = total + (service.price | float) %}
+    <div class="cart-item">
+      <img src="{{ url_for('static', filename='uploads/' ~ service.image) }}" alt="{{ service.title }}">
+      <div class="item-details">
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.description }}</p>
+        <p><strong>Category:</strong> {{ service.category }}</p>
+        <p><strong>Price:</strong> ₹{{ service.price }}</p>
+        <form method="POST" action="{{ url_for('remove_from_cart', service_id=service.id) }}">
+          <button type="submit" class="btn-remove">❌ Remove</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% set platform_charge = 20 %}
+  <div class="cart-summary fade-in">
+    <h4>Total: ₹{{ total }} + ₹{{ platform_charge }} <span>(Platform Charge)</span></h4>
+    <h2>Grand Total: ₹{{ total + platform_charge }}</h2>
+    <div class="summary-actions">
+      <a href="{{ url_for('user_dashboard') }}#services" class="btn-secondary">← Continue Shopping</a>
+      <form method="POST" action="{{ url_for('checkout') }}">
+        <button type="submit" class="btn-primary">Proceed to Checkout 💳</button>
+      </form>
+    </div>
+  </div>
+
+  {% else %}
+  <div class="empty-cart fade-in">
+    <p>Your cart is empty.</p>
+    <a href="{{ url_for('user_dashboard') }}#services" class="btn-primary">Browse Services</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

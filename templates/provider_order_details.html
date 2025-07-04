@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Order Details{% endblock %}
+
+{% block content %}
+<div class="order-details-container">
+    <h2>🧾 Order Details</h2>
+
+    <div class="order-card">
+        <h3>Service: {{ booking.service_name }}</h3>
+        <p><strong>User Name:</strong> {{ booking.user_name }}</p>
+        <p><strong>Phone Number:</strong> {{ booking.user_phone }}</p>
+        <p><strong>User Address:</strong> {{ booking.user_address }}</p>
+        <p><strong>User DOB:</strong> {{ booking.user_dob }}</p>
+        <p><strong>Booking Date:</strong> {{ booking.created_at  }}</p>
+        <p><strong>Status:</strong> 
+            {% if booking.status == 'Confirmed' %}
+                <span class="text-success">✔ {{ booking.status }}</span>
+            {% elif booking.status == 'Rejected' %}
+                <span class="text-danger">✖ {{ booking.status }}</span>
+            {% else %}
+                <span class="text-warning">⏳ {{ booking.status }}</span>
+            {% endif %}
+        </p>
+        <p><strong>Total Amount:</strong> ₹{{ booking.service_price }}</p>
+    </div>
+
+    <!-- Map Box -->
+    <div class="map-container">
+        <h4>📍 User Location (Approximate)</h4>
+        <iframe
+            width="100%"
+            height="300"
+            frameborder="0"
+            style="border:0"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q={{ booking.user_address | urlencode }}&output=embed"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <a href="{{ url_for('provider_dashboard') }}" class="btn btn-secondary mt-3">← Back to Dashboard</a>
+</div>
+
+<style>
+.order-details-container {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fff;
+    box-shadow: 0 0 10px #ccc;
+    border-radius: 10px;
+}
+.order-card p {
+    margin: 6px 0;
+}
+.text-success { color: green; }
+.text-danger { color: red; }
+.text-warning { color: orange; }
+.map-container {
+    margin-top: 20px;
+}
+</style>
+{% endblock %}

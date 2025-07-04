@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Login - ServiceHub{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% endblock %}
+{% block content %}
+<div class="login-background">
+    <div class="login-wrapper">
+        <div class="login-card">
+            <h2 class="login-title">Login</h2>
+            <form method="POST">
+                <input type="email" name="email" placeholder="Email" class="login-input" required>
+
+                <div class="password-wrapper">
+                    <input type="password" name="password" placeholder="Password" id="login-password" class="login-input" required>
+                    <span class="toggle-password" onclick="togglePassword('login-password', this)">👁️</span>
+                </div>
+
+                <button type="submit" class="login-button">Login</button>
+            </form>
+
+            <div class="login-links">
+                <a href="{{ url_for('register') }}">Don't have an account? <strong>Register</strong></a>
+                <a href="{{ url_for('forgot_password') }}">Forgot Password?</a>
+
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for msg in messages %}
+                        <div class="login-msg">{{ msg }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePassword(id, el) {
+        const input = document.getElementById(id);
+        input.type = input.type === "password" ? "text" : "password";
+        el.textContent = input.type === "text" ? "🙈" : "👁️";
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block title %}My Bookings - ServiceHub{% endblock %}
+
+{% block content %}
+<style>
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #e0f7fa, #e0f7fa);
+    margin: 0;
+    padding: 0;
+}
+
+/* ---- BOOKING WRAPPER ---- */
+.my-bookings {
+  max-width: 1100px;
+  margin: 4rem auto;
+  padding: 2.5rem 3rem;
+  background: transparent;
+  border-radius: 24px;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* ---- TITLE ---- */
+.my-bookings h2 {
+  font-size: 2.4rem;
+  text-align: center;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 2.5rem;
+  letter-spacing: 0.5px;
+}
+
+/* ---- BOOKING CARD ---- */
+.booking-card {
+  background: rgba(255, 255, 255, 0.25); /* slightly translucent */
+  border-radius: 20px;
+  padding: 1.8rem 2rem;
+  margin-bottom: 1.8rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease-in-out;
+  position: relative;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.booking-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.booking-card h4 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #007bff;
+  margin-bottom: 0.8rem;
+}
+
+/* ---- STATUS BADGE ---- */
+.booking-status {
+  display: inline-block;
+  padding: 6px 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 999px;
+  color: #fff;
+  margin-top: 0.3rem;
+  letter-spacing: 0.3px;
+}
+.status-confirmed {
+  background: linear-gradient(to right, #00c851, #007e33);
+}
+.status-pending {
+  background: linear-gradient(to right, #f39c12, #f1c40f);
+}
+.status-waiting {
+  background: linear-gradient(to right, #FFA726, #FB8C00);
+}
+.status-rejected {
+  background: linear-gradient(to right, #e74c3c, #c0392b);
+}
+
+/* ---- BUTTON ---- */
+.details-btn {
+  margin-top: 1.2rem;
+  padding: 10px 22px;
+  background: #007bff;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0, 123, 255, 0.2);
+}
+.details-btn:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 123, 255, 0.3);
+}
+
+/* ---- EMPTY STATE ---- */
+.empty-message {
+  text-align: center;
+  color: #666;
+  font-size: 1.1rem;
+  margin-top: 3rem;
+}
+</style>
+
+<div class="my-bookings">
+  <h2>📋 My Bookings</h2>
+  {% for booking in bookings %}
+  <div class="booking-card">
+    <h4>{{ booking.service_name }}</h4>
+    <p>Status:
+      {% if booking.status == 'Confirmed' %}
+        <span class="booking-status status-confirmed">✅ Confirmed</span>
+      {% elif booking.status == 'Pending Confirmation' %}
+        <span class="booking-status status-waiting">⏳ Waiting for Confirmation</span>
+      {% elif booking.status == 'Rejected' %}
+        <span class="booking-status status-rejected">❌ Cancelled</span>
+      {% else %}
+        <span class="booking-status status-pending">🕐 Pending</span>
+      {% endif %}
+    </p>
+
+    {% if booking.status == 'Confirmed' %}
+    <form method="get" action="{{ url_for('order_details', booking_id=booking.booking_id) }}">
+      <button type="submit" class="details-btn">🔍 See Order Details</button>
+    </form>
+    {% endif %}
+  </div>
+  {% else %}
+  <p class="empty-message">No bookings yet. Start exploring services!</p>
+  {% endfor %}
+</div>
+{% endblock %}

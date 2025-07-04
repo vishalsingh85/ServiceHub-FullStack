@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block title %}Payment Confirmation - ServiceHub{% endblock %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(145deg, #d6e4f0, #f0f4fa);
+        font-family: 'Segoe UI', sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    .confirmation-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 90vh;
+    }
+
+    .confirmation {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 3rem;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        animation: fadeInUp 0.8s ease forwards;
+        max-width: 520px;
+        width: 100%;
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .confirmation img {
+        width: 120px;
+        margin-bottom: 1.5rem;
+        animation: tickBounce 1.2s ease forwards;
+    }
+
+    .confirmation h2 {
+        color: #0072ff;
+        font-size: 2.3rem;
+        margin-bottom: 0.6rem;
+        font-weight: 700;
+    }
+
+    .confirmation p {
+        color: #444;
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+    }
+
+    .btn-dashboard {
+        background: linear-gradient(to right, #2b8eff, #166dd3);
+        color: white;
+        padding: 14px 34px;
+        border: none;
+        border-radius: 60px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease-in-out;
+    }
+
+    .btn-dashboard:hover {
+        transform: scale(1.08);
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    @keyframes fadeInUp {
+        0% {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes tickBounce {
+        0% { transform: scale(0.5); opacity: 0; }
+        50% { transform: scale(1.2); opacity: 1; }
+        100% { transform: scale(1); }
+    }
+
+    @media (max-width: 600px) {
+        .confirmation {
+            padding: 2rem;
+        }
+
+        .confirmation h2 {
+            font-size: 1.8rem;
+        }
+
+        .confirmation p {
+            font-size: 1rem;
+        }
+    }
+</style>
+
+<div class="confirmation-container">
+    <div class="confirmation">
+        <img src="{{ url_for('static', filename='images/finaltick.gif') }}" alt="Success Tick">
+        <h2>Order Placed Successfully!</h2>
+        <p>Waiting for confirmation – check your dashboard for updates.</p>
+        <a href="{{ url_for('user_dashboard') }}" class="btn-dashboard">Go to Dashboard</a>
+    </div>
+</div>
+
+{% endblock %}

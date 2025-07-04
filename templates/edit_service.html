@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Edit Service{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h3>Edit Service</h3>
+    <form method="POST" enctype="multipart/form-data">
+        <label>Title</label>
+        <input type="text" name="title" value="{{ service.title }}" required>
+
+        <label>Description</label>
+        <textarea name="description" rows="3" required>{{ service.description }}</textarea>
+
+        <label>Category</label>
+        <input type="text" name="category" value="{{ service.category }}" required>
+
+        <label>Price</label>
+        <input type="number" name="price" value="{{ service.price }}" required>
+
+        <label>Duration (minutes)</label>
+        <input type="number" name="duration" value="{{ service.duration }}" required>
+
+        <label>Available Days</label>
+        <input type="text" name="available_days" value="{{ service.days_available }}" required>
+
+        <label>Service Image</label>
+        <input type="file" name="service_image">
+
+        <label><input type="checkbox" name="instant_booking" {% if service.instant_booking %}checked{% endif %}> Instant Booking</label>
+
+        <button type="submit" class="btn btn-primary mt-2">Update</button>
+    </form>
+</div>
+{% endblock %}

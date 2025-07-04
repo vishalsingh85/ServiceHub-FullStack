@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Payment Confirmation - ServiceHub{% endblock %}
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #dff9fb, #ffffff);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .confirmation {
+        text-align: center;
+        padding: 4rem 2rem;
+        animation: fadeIn 1s ease;
+    }
+
+    .confirmation img {
+        width: 120px;
+        margin-bottom: 1.5rem;
+        animation: popIn 0.8s ease-out;
+    }
+
+    .confirmation h2 {
+        color: #27ae60;
+        font-size: 2.2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .confirmation p {
+        color: #636e72;
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+    }
+
+    .confirmation a.btn-dashboard {
+        background: #0984e3;
+        color: white;
+        padding: 12px 28px;
+        border-radius: 30px;
+        font-size: 1rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .confirmation a.btn-dashboard:hover {
+        background: #74b9ff;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+        0% { transform: scale(0.6); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    @media(max-width: 600px) {
+        .confirmation h2 {
+            font-size: 1.7rem;
+        }
+
+        .confirmation a.btn-dashboard {
+            padding: 10px 20px;
+        }
+    }
+</style>
+
+<div class="confirmation">
+    <img src="{{ url_for('static', filename='images/success_tick.gif') }}" alt="Success Tick">
+    <h2>Order Placed Successfully!</h2>
+    <p>Waiting for confirmation – check your dashboard for updates.</p>
+    <a href="{{ url_for('user_dashboard') }}" class="btn-dashboard">Go to Dashboard</a>
+</div>
+
+{% endblock %}

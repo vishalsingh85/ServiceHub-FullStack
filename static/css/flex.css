@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+    0% { text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); }
+    50% { text-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+    100% { text-shadow: 0 0 5px rgba(255, 255, 255, 0.5); }
+}
+
+.nav {
+    @apply fixed top-0 w-full z-50 bg-gradient-to-r from-indigo-700 to-blue-600 text-white shadow-lg transition-all duration-300;
+}
+
+.container {
+    @apply mx-auto px-4 py-3 flex justify-between items-center max-w-7xl;
+}
+
+.brand {
+    @apply text-2xl font-extrabold tracking-tight hover:text-yellow-300 transition-colors duration-200 animate-glow;
+}
+
+.nav-links {
+    @apply flex space-x-4;
+}
+
+.btn {
+    @apply px-4 py-2 rounded-full font-semibold transition-all duration-300;
+}
+
+.btn-login {
+    @apply bg-transparent border-2 border-white text-white hover:bg-white hover:text-indigo-700;
+}
+
+.btn-register {
+    @apply bg-yellow-400 text-indigo-900 hover:bg-yellow-300 hover:scale-105;
+}
+
+.hero {
+    @apply h-screen relative overflow-hidden;
+}
+
+.carousel {
+    @apply h-full;
+}
+
+.carousel-inner {
+    @apply h-full;
+}
+
+.carousel-item {
+    @apply h-full transition-opacity duration-700 ease-in-out;
+}
+
+.carousel-img {
+    @apply block w-full h-full object-cover opacity-80;
+}
+
+.carousel-caption {
+    @apply absolute inset-0 flex items-center justify-center text-center text-white bg-black bg-opacity-40;
+}
+
+.carousel-title {
+    @apply text-4xl md:text-6xl font-bold mb-4 animate-fade-in;
+}
+
+.carousel-text {
+    @apply text-lg md:text-xl max-w-2xl;
+}
+
+.carousel-prev,
+.carousel-next {
+    @apply absolute top-1/2 -translate-y-1/2;
+}
+
+.carousel-prev {
+    @apply left-4;
+}
+
+.carousel-next {
+    @apply right-4;
+}
+
+.carousel-prev-icon,
+.carousel-next-icon {
+    @apply bg-gray-900 bg-opacity-60 p-4 rounded-full hover:bg-opacity-80 transition-all duration-300;
+}
+
+.quote {
+    @apply py-16 bg-gray-50 text-center;
+}
+
+.quote-title {
+    @apply text-3xl md:text-4xl font-semibold text-gray-800 mb-4 animate-slide-up;
+}
+
+.quote-text {
+    @apply text-lg text-gray-600 max-w-3xl mx-auto;
+}
+
+.footer {
+    @apply bg-gradient-to-r from-indigo-700 to-blue-600 text-white text-center py-6;
+}
+
+.footer-text {
+    @apply text-sm;
+}
+
+
+
+

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - ServiceHub</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100%;
+    }
+
+    /* Full Background */
+    .login-background {
+      background: url('/static/images/login_register.jpg') no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Wrapper */
+    .login-wrapper {
+      max-width: 400px;
+      width: 90%;
+      padding: 20px;
+    }
+
+    /* Card Style */
+    .login-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      border-radius: 16px;
+      padding: 35px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      color: #fff;
+      transition: opacity 0.6s ease;
+    }
+
+    /* Title */
+    .login-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    /* Inputs */
+    .login-input {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      border: none;
+      border-radius: 8px;
+      background: rgba(29, 28, 28, 0.459);
+      color: #fff;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    .login-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.9);
+      color: #000;
+    }
+
+    /* Password Eye */
+    .password-wrapper {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .password-wrapper input {
+      padding-right: 40px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      top: 50%;
+      right: 15px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      font-size: 18px;
+      color: #ccc;
+    }
+
+    /* Button */
+    .login-button {
+      width: 100%;
+      padding: 12px;
+      background: #77a5e2;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 15px;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .login-button:hover {
+      background: #155ab6;
+    }
+
+    /* Links */
+    .login-links {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #ccc;
+      text-align: center;
+    }
+
+    .login-links a {
+      display: block;
+      color: #aad4ff;
+      text-decoration: none;
+      margin: 5px 0;
+    }
+
+    .login-links a:hover {
+      color: #fff;
+    }
+
+    /* Flash messages */
+    .login-msg {
+      margin-top: 15px;
+      background-color: rgba(255, 0, 0, 0.1);
+      color: #f55;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-background">
+    <div class="login-wrapper">
+      <div class="login-card">
+        <h2 class="login-title">Register</h2>
+        <form method="POST">
+          <input type="email" name="email" placeholder="Email" class="login-input" required>
+
+          <div class="password-wrapper">
+            <input type="password" name="password" placeholder="Password" id="register-password" class="login-input" required>
+            <span class="toggle-password" onclick="togglePassword('register-password', this)">👁️</span>
+          </div>
+
+          <select name="role" class="login-input" required>
+            <option value="">Select Role</option>
+            <option value="User">User</option>
+            <option value="Service Provider">Service Provider</option>
+          </select>
+
+          <button type="submit" class="login-button">Register</button>
+        </form>
+
+        <div class="login-links">
+          <a href="{{ url_for('login') }}">Already have an account? <strong>Login</strong></a>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for msg in messages %}
+              <div class="login-msg">{{ msg }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword(id, el) {
+      const input = document.getElementById(id);
+      input.type = input.type === "password" ? "text" : "password";
+      el.textContent = input.type === "text" ? "🙈" : "👁️";
+    }
+  </script>
+</body>
+</html>

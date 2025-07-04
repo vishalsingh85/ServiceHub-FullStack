@@ -1,0 +1,207 @@
+{# templates/upi_checkout.html #}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Secure Payment - ServiceHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    /* Base */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #c9d6ff, #e2e2e2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .upi-wrapper {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      padding: 30px 40px;
+      max-width: 850px;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      color: #333;
+      animation: slideUp 1s ease-in-out;
+    }
+
+    @keyframes slideUp {
+      0% { transform: translateY(50px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .upi-left, .upi-right {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .upi-left img {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .upi-left img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(0,0,0,0.25);
+    }
+
+    .upi-right {
+      animation: floatIn 1.2s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes floatIn {
+      0% { transform: translateX(40px); opacity: 0; }
+      100% { transform: translateX(0); opacity: 1; }
+    }
+
+    .upi-right h2 {
+      margin-bottom: 10px;
+      font-size: 1.8em;
+      color: #2d3436;
+    }
+
+    .upi-right .amount {
+      font-size: 1.2em;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #00b894;
+    }
+
+    .upi-id-box {
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .upi-id {
+      background: #f0f0f0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .upi-id:hover {
+      background: #dfe6e9;
+    }
+
+    .copy-btn {
+      border: none;
+      background: #00cec9;
+      color: white;
+      border-radius: 5px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      transform: scale(1.05);
+    }
+
+    form input[type="text"] {
+      width: 70%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+      transition: border-color 0.3s;
+    }
+
+    form input[type="text"]:focus {
+      border-color: #0984e3;
+      outline: none;
+    }
+
+    form button {
+      padding: 10px 20px;
+      background-color: #6c5ce7;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(108, 92, 231, 0.6); }
+      70% { box-shadow: 0 0 0 15px rgba(108, 92, 231, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(108, 92, 231, 0); }
+    }
+
+    .note {
+      font-size: 0.9em;
+      color: #555;
+      margin-top: 10px;
+    }
+
+    @media(max-width: 768px) {
+      .upi-wrapper {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+      }
+      form input[type="text"] {
+        width: 100%;
+      }
+    }
+  </style>
+
+  <script>
+    function copyUPI() {
+      const upiId = document.getElementById('upiId').innerText;
+      navigator.clipboard.writeText(upiId).then(() => {
+        alert('✅ UPI ID copied to clipboard!');
+      });
+    }
+  </script>
+</head>
+<body>
+  <div class="upi-wrapper">
+    <div class="upi-left">
+      <img src="{{ url_for('static', filename='images/upi_qr.jpg') }}" alt="Scan QR to Pay">
+    </div>
+    <div class="upi-right">
+      <h2>Pay with UPI</h2>
+      <p class="amount">Amount to Pay: ₹{{ amount }}</p>
+
+      <div class="upi-id-box">
+        <span id="upiId" class="upi-id">vishal.k006@ptaxis</span>
+        <button class="copy-btn" onclick="copyUPI()">Copy</button>
+      </div>
+
+      <form method="POST" action="{{ url_for('verify_utr') }}">
+        <label for="utr">Enter UTR / Transaction ID:</label><br>
+        <input type="text" name="utr" id="utr" required placeholder="e.g. 123456789XXXX">
+        <br>
+        <button type="submit">Submit UTR</button>
+      </form>
+
+      <p class="note">After submitting, you'll be redirected to a confirmation screen.<br>
+        Please wait while your payment is verified.</p>
+    </div>
+  </div>
+</body>
+</html>

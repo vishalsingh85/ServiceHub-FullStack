@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verify Reset – ServiceHub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #002b5b, #2290c3);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .verify-card {
+      background: white;
+      padding: 3rem;
+      border-radius: 20px;
+      max-width: 450px;
+      width: 100%;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      animation: fadeInUp 0.5s ease;
+    }
+
+    h2 {
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #002b5b;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-control {
+      border-radius: 12px;
+      padding: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .btn-verify {
+      background-color: #2290c3;
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      padding: 0.75rem;
+      width: 100%;
+      transition: background 0.3s ease;
+    }
+
+    .btn-verify:hover {
+      background-color: #1c78a3;
+    }
+
+    .back-link {
+      text-align: center;
+      display: block;
+      margin-top: 1rem;
+      color: #2290c3;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="verify-card">
+    <h2>Email Verification</h2>
+    <p>Enter the OTP sent to your email to verify your identity.</p>
+    <form method="POST">
+      <div class="mb-3">
+        <label for="otp" class="form-label">Enter OTP</label>
+        <input type="text" name="otp" id="otp" class="form-control" placeholder="e.g. 123456" required>
+      </div>
+      <button type="submit" class="btn-verify">Verify OTP</button>
+    </form>
+
+    <a href="/login" class="back-link">← Back to Login</a>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }} mt-3" role="alert">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+</body>
+</html>

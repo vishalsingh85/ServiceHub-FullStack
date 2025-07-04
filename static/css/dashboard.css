@@ -1,0 +1,329 @@
+
+/* Root styles */
+:root {
+    --primary-color: #00C4FF;
+    --accent-color: #ff6b6b;
+    --text-dark: #2d3436;
+    --text-light: #ffffff;
+    --card-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    --transition-ease: all 0.4s ease-in-out;
+}
+
+/* Utility animations */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 10px #00C4FF; }
+    50% { box-shadow: 0 0 20px #00C4FF; }
+}
+
+/* Global styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: linear-gradient(to right, #e0f7fa,  #e0f7fa);
+    scroll-behavior: smooth;
+}
+
+
+/* Navbar */
+.dashboard-navbar {
+    background: linear-gradient(90deg, #00C4FF, #007bff);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    color: white;
+    box-shadow: var(--card-shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    animation: fadeInDown 1s ease;
+}
+
+.dashboard-navbar .logo {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.dashboard-navbar .user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.dashboard-navbar .user-info img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid white;
+    animation: glow 2s infinite ease-in-out;
+}
+
+.dashboard-navbar .user-welcome {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.dashboard-navbar .nav-links a {
+    margin-left: 1.5rem;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition-ease);
+    position: relative;
+}
+
+.dashboard-navbar .nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background: white;
+    bottom: -5px;
+    left: 0;
+    transition: 0.4s ease;
+}
+
+.dashboard-navbar .nav-links a:hover::after {
+    width: 100%;
+}
+
+.logout-btn {
+    background: var(--accent-color);
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    color: white;
+    font-weight: bold;
+    transition: var(--transition-ease);
+}
+.logout-btn:hover {
+    background: #ff4757;
+}
+
+/* Hero */
+.hero-section {
+    background: url('../images/hero.jpg') center/cover no-repeat;
+    height: 70vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+}
+.hero-content {
+    color: white;
+    z-index: 2;
+    animation: fadeInUp 1.2s ease;
+}
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+.hero-content p {
+    font-size: 1.5rem;
+}
+
+/* Services Section */
+.services-section {
+    padding: 4rem 2rem;
+    background: var(--bg-light);
+}
+.services-section h2 {
+    text-align: center;
+    font-size: 2.4rem;
+    margin-bottom: 2.5rem;
+    animation: fadeInDown 1.2s ease;
+}
+
+/* Service Card */
+.service-card {
+    background: white;
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition-ease);
+    animation: fadeInUp 1s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-card img {
+    width: 240px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.service-details h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+.service-details p {
+    margin: 0.25rem 0;
+}
+
+.rating-info {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.5rem;
+    text-align: right;
+}
+.rating-value {
+    color: #f39c12;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+.rating-text {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+/* Button */
+.btn.book-btn {
+    background: var(--primary-color);
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    border: none;
+    margin-top: 1rem;
+    cursor: pointer;
+    transition: var(--transition-ease);
+}
+.btn.book-btn:hover {
+    background: #009edc;
+}
+
+/* Footer */
+.footer {
+    background: #1e272e;
+    color: white;
+    padding: 1.2rem;
+    text-align: center;
+    margin-top: 3rem;
+}
+
+
+
+/* Modal Overlay */
+/* MODAL OVERLAY */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* HORIZONTAL MODAL BOX */
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 30px 40px;
+  width: 90%;
+  max-width: 900px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: slideInHorizontal 0.4s ease;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* CLOSE BUTTON */
+.close {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 1.5rem;
+  color: #555;
+  cursor: pointer;
+}
+
+/* FORM STYLES */
+.modal-content h4 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.modal-content label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.modal-content button {
+  background: #007bff;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.modal-content button:hover {
+  background: #0056b3;
+}
+
+/* HORIZONTAL ANIMATION */
+@keyframes slideInHorizontal {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+  .modal-content {
+    padding: 20px;
+    width: 95%;
+  }
+}

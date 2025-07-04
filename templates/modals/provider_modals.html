@@ -1,0 +1,98 @@
+<!-- Profile Edit Form -->
+<div class="section-form">
+  <h3>Edit Profile</h3>
+  <form method="POST" action="{{ url_for('update_profile') }}" enctype="multipart/form-data" class="form-grid">
+    <label>Full Name</label>
+    <input type="text" name="name" value="{{ provider_name }}" required>
+    <label>Date of Birth</label>
+    <input type="date" name="dob" value="{{ provider_dob }}" required>
+    <label>Lives In (Nearby Place)</label>
+    <input type="text" name="address" value="{{ provider_address }}" required>
+    <label>Phone Number</label>
+    <input type="text" name="phone" value="{{ provider_phone }}" required>
+    <label>Profile Picture</label>
+    <input type="file" name="profile_pic" accept="image/*">
+    <button type="submit" class="btn save-btn">Save Changes</button>
+  </form>
+</div>
+
+<!-- Add Service Form -->
+<div class="section-form">
+  <h3>Add New Service</h3>
+  <form method="POST" action="{{ url_for('add_service') }}" enctype="multipart/form-data" class="form-grid">
+    <label>Service Title</label>
+    <input type="text" name="title" required>
+    <label>Description</label>
+    <textarea name="description" rows="3" required></textarea>
+    <label>Category</label>
+    <select name="category" required>
+      <option value="">-- Select Category --</option>
+      <option value="Maintenance">Maintenance</option>
+      <option value="Cleaning">Cleaning</option>
+      <option value="Skill-Based">Skill-Based</option>
+      <option value="Home Services">Home Services</option>
+      <option value="Other">Other</option>
+    </select>
+    <label>Price (in ₹)</label>
+    <input type="number" name="price" min="0" required>
+    <label>Duration (minutes)</label>
+    <input type="number" name="duration" min="1" required>
+    <label>Available Days</label>
+    <input type="text" name="available_days" placeholder="e.g. Mon, Wed, Fri" required>
+    <label>Service Image</label>
+    <input type="file" name="service_image" accept="image/*">
+    <div class="checkbox-label">
+      <input type="checkbox" name="instant_booking">
+      <label for="instant_booking">Enable Instant Booking</label>
+    </div>
+    <button type="submit" class="btn save-btn">Add Service</button>
+  </form>
+</div>
+
+<!-- Edit Service Form -->
+<div class="section-form" id="editServiceContainer" style="display:none;">
+  <h3>Edit Service</h3>
+  <form method="POST" action="/edit_service" enctype="multipart/form-data" class="form-grid">
+    <input type="hidden" name="id" id="edit_service_id">
+    <label>Service Title</label>
+    <input type="text" name="title" id="edit_service_title" required>
+    <label>Description</label>
+    <textarea name="description" id="edit_service_description" rows="3" required></textarea>
+    <label>Category</label>
+    <select name="category" id="edit_service_category" required>
+      <option value="">-- Select Category --</option>
+      <option value="Maintenance">Maintenance</option>
+      <option value="Cleaning">Cleaning</option>
+      <option value="Skill-Based">Skill-Based</option>
+      <option value="Home Services">Home Services</option>
+      <option value="Other">Other</option>
+    </select>
+    <label>Price (in ₹)</label>
+    <input type="number" name="price" id="edit_service_price" min="0" required>
+    <label>Duration (minutes)</label>
+    <input type="number" name="duration" id="edit_service_duration" min="1" required>
+    <label>Available Days</label>
+    <input type="text" name="available_days" id="edit_service_days" required>
+    <label>Service Image</label>
+    <input type="file" name="service_image" accept="image/*">
+    <div class="checkbox-label">
+      <input type="checkbox" name="instant_booking" id="edit_service_instant">
+      <label for="edit_service_instant">Enable Instant Booking</label>
+    </div>
+    <button type="submit" class="btn save-btn">Update Service</button>
+  </form>
+</div>
+
+<script>
+  function openEditServiceModal(el) {
+    document.getElementById("editServiceContainer").style.display = "block";
+    document.getElementById("edit_service_id").value = el.dataset.id;
+    document.getElementById("edit_service_title").value = el.dataset.title;
+    document.getElementById("edit_service_description").value = el.dataset.description;
+    document.getElementById("edit_service_category").value = el.dataset.category;
+    document.getElementById("edit_service_price").value = el.dataset.price;
+    document.getElementById("edit_service_duration").value = el.dataset.duration;
+    document.getElementById("edit_service_days").value = el.dataset.days;
+    document.getElementById("edit_service_instant").checked = el.dataset.instant === "true";
+  }
+</script>

@@ -1,0 +1,620 @@
+{% extends 'base.html' %}
+{% block title %}Service Provider Dashboard{% endblock %}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  {% block styles %}
+<!-- Add Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to right, #e0f7fa, #fdfbfb);
+    margin: 0;
+    padding: 0;
+    color: #222;
+}
+
+/* Navbar */
+.dashboard-navbar {
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    padding: 1rem 2rem;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.4px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 0 0 12px 12px;
+}
+.dashboard-navbar a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+    position: relative;
+}
+.dashboard-navbar a:hover {
+    color: #e0f7fa;
+}
+.dashboard-navbar a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #ffffff;
+    transition: 0.3s;
+}
+.dashboard-navbar a:hover::after {
+    width: 100%;
+}
+.logout-btn {
+    background: #ff4d4d;
+    padding: 6px 14px;
+    border-radius: 8px;
+    color: white !important;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+.logout-btn:hover {
+    background: #e60000;
+}
+
+/* Dashboard Container */
+.dashboard-container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 1rem 2rem;
+}
+
+/* Profile Welcome */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: linear-gradient(to right, #ffffffcc, #e0f7facc);
+    padding: 1.5rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+    margin-bottom: 2.5rem;
+}
+.profile-pic {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border: 3px solid white;
+}
+.profile-header h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #007bff;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+/* Summary Cards */
+.summary-cards {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+.card {
+    flex: 1 1 30%;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    transition: transform 0.3s;
+}
+.card:hover {
+    transform: translateY(-5px);
+}
+.card-title {
+    font-size: 1.1rem;
+    color: #007bff;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+.card-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #333;
+}
+.card-stars {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin: 0.4rem 0;
+    font-size: 1.4rem;
+}
+
+/* Sections */
+.section-title {
+    font-size: 1.5rem;
+    color: #333;
+    margin: 2rem 0 1rem;
+    border-left: 5px solid #007bff;
+    padding-left: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+/* Buttons */
+.btn-add,
+.modal-content button,
+.logout-btn {
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+}
+
+/* Add Button */
+.btn-add {
+    display: inline-block;
+    background: #007bff;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-bottom: 1rem;
+    transition: background 0.3s ease;
+}
+.btn-add:hover {
+    background: #0056b3;
+}
+
+/* Service Cards */
+.service-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+.service-card {
+    background: white;
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.service-card h5 {
+    color: #007bff;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Booking Table */
+.booking-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+.booking-table th,
+.booking-table td {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+}
+.booking-table th {
+    background: #007bff;
+    color: white;
+    font-weight: 600;
+}
+
+/* Reviews */
+.reviews {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+.review-card {
+    background: #ffffff;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+.review-card strong {
+    color: #007bff;
+}
+
+/* Contact Box */
+.contact-box {
+    background: #eef6ff;
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    width: 95%;
+    max-width: 1000px;
+    background: #fff;
+    padding: 2rem 3rem;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    position: relative;
+    animation: slideInSide 0.4s ease-out;
+    overflow-y: auto;
+    max-height: 90vh;
+}
+
+@keyframes slideInSide {
+    from {
+        opacity: 0;
+        transform: translateX(80px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.modal-content h4 {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    color: #007bff;
+    text-align: center;
+}
+
+.modal-content label {
+    display: block;
+    margin-top: 1rem;
+    font-weight: 600;
+    color: #444;
+}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.modal-content .close {
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    font-size: 1.5rem;
+    color: #888;
+    cursor: pointer;
+}
+
+.modal-content button {
+    background: #007bff;
+    color: white;
+    padding: 12px 20px;
+    margin-top: 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.modal-content button:hover {
+    background: #0056b3;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #333;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .modal-content {
+        padding: 1.5rem;
+        max-width: 95%;
+    }
+}
+
+/* Responsive */
+
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+<!-- Navbar -->
+<nav class="dashboard-navbar">
+    <a href="#top">🏠 Dashboard</a>
+    <a href="#services">🛠️ My Services</a>
+    <a href="#bookings">📅 Bookings</a>
+    <a href="#reviews">⭐ Reviews</a>
+    <a href="#" onclick="openProfilePopup()">👤 Profile</a>
+    <a href="{{ url_for('logout') }}" class="logout-btn">🚪 Logout</a>
+</nav>
+
+<div class="dashboard-container" id="top">
+    <!-- Profile -->
+    <div class="profile-header">
+        {% if provider_image %}
+            <img src="{{ url_for('static', filename='uploads/' ~ provider_image) }}" class="profile-pic" alt="Profile Picture">
+        {% endif %}
+        <h2>Welcome, {{ provider_name }}</h2>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary-cards">
+        <div class="card">Total Services: {{ total_services }}</div>
+        <div class="card">Bookings: {{ total_bookings }}</div>
+        <div class="card">
+    Rating:
+    <div class="stars">
+        {% for i in range(1, 6) %}
+            {% if avg_rating >= i %}
+                <span style="color: gold;">★</span>
+            {% elif avg_rating >= i - 0.5 %}
+                <span style="color: gold;">☆</span>
+            {% else %}
+                <span style="color: #ccc;">☆</span>
+            {% endif %}
+        {% endfor %}
+    </div>
+    ({{ avg_rating|round(1) }})
+</div>
+
+    </div>
+
+    <!-- My Services -->
+    <h4 class="section-title" id="services">My Services</h4>
+    <a href="#" onclick="openAddServiceModal()" class="btn-add">+ Add Service</a>
+    <div class="service-list">
+        {% for service in provider_services %}
+        <div class="service-card">
+            <h5>{{ service.title }}</h5>
+            <p>{{ service.description }}</p>
+            <div class="service-actions">
+                <a href="#"
+                   class="btn btn-sm btn-outline-primary"
+                   onclick="openEditServiceModal(this)"
+                   data-id="{{ service.id }}"
+                   data-title="{{ service.title }}"
+                   data-description="{{ service.description }}"
+                   data-category="{{ service.category }}"
+                   data-price="{{ service.price }}"
+                   data-duration="{{ service.duration }}"
+                   data-days="{{ service.days_available }}"
+                   data-instant="{{ 'true' if service.instant_booking else 'false' }}">Edit</a>
+                <a href="{{ url_for('delete_service', id=service.id) }}" class="btn btn-sm btn-outline-danger">Delete</a>
+            </div>
+        </div>
+        {% else %}
+        <p>No services added yet.</p>
+        {% endfor %}
+    </div>
+
+
+    <!-- Bookings -->
+<h4 class="section-title" id="bookings">Booking Requests</h4>
+<table class="booking-table">
+    <tr>
+        <th>User</th>
+        <th>Service</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+    {% for booking in booking_requests %}
+    <tr>
+        <td>{{ booking.user_name }}</td>
+        <td>{{ booking.service_name }}</td>
+        <td>{{ booking.status }}</td>
+        <td>
+            {% if booking.status == 'Confirmed' %}
+                <a href="{{ url_for('provider_order_details', booking_id=booking.id) }}" class="btn btn-sm btn-primary">Order Details</a>
+            {% elif booking.status == 'Rejected' %}
+                <span class="text-danger">Order Rejected</span>
+            {% else %}
+                <span class="text-muted">Pending Confirmation</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No booking requests found.</td></tr>
+    {% endfor %}
+</table>
+
+    
+
+    <!-- Reviews -->
+    <h4 class="section-title" id="reviews">Reviews</h4>
+    <div class="reviews">
+        {% for review in reviews %}
+        <div class="review-card">
+            <strong>{{ review.user_name }}</strong> ★{{ review.rating }}
+            <p>{{ review.comment }}</p>
+        </div>
+        {% else %}
+        <p>No reviews yet.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Support -->
+    <h4 class="section-title" id="contact">Contact Support</h4>
+    <div class="contact-box">
+        <p>If you have any questions, contact <strong>support@servicehub.com</strong></p>
+    </div>
+</div>
+
+<!-- ✨ Profile Modal -->
+<div id="profilePopup" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeProfilePopup()">&times;</span>
+        <h4>Edit Profile</h4>
+        <form method="POST" action="{{ url_for('update_profile') }}" enctype="multipart/form-data">
+            <label>Full Name</label>
+            <input type="text" name="name" value="{{ provider_name }}" required>
+            <label>Date of Birth</label>
+            <input type="date" name="dob" value="{{ provider_dob }}" required>
+            <label>Lives In (Nearby Place)</label>
+            <input type="text" name="address" value="{{ provider_address }}" required>
+             <label>Phone Number</label>
+            <input type="text" name="phone" value="{{ provider_phone }}" required>
+
+            <label>Profile Picture</label>
+            <input type="file" name="profile_pic" accept="image/*">
+            <button type="submit" class="btn btn-primary mt-2">Save Changes</button>
+        </form>
+    </div>
+</div>
+
+<!-- ✨ Add Service Modal -->
+<div id="addServiceModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeAddServiceModal()">&times;</span>
+        <h4>Add New Service</h4>
+        <form method="POST" action="{{ url_for('add_service') }}" enctype="multipart/form-data">
+            <label>Service Title</label>
+            <input type="text" name="title" required>
+            <label>Description</label>
+            <textarea name="description" rows="3" required></textarea>
+            <label>Category</label>
+            <select name="category" required>
+                <option value="">-- Select Category --</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Cleaning">Cleaning</option>
+                <option value="Skill-Based">Skill-Based</option>
+                <option value="Home Services">Home Services</option>
+                <option value="Other">Other</option>
+            </select>
+            <label>Price (₹)</label>
+            <input type="number" name="price" min="0" required>
+            <label>Duration (in minutes)</label>
+            <input type="number" name="duration" min="1" required>
+            <label>Available Days</label>
+            <input type="text" name="available_days" placeholder="e.g. Mon, Tue, Fri" required>
+            <label>Service Image</label>
+            <input type="file" name="service_image" accept="image/*">
+            <button type="submit" class="btn btn-primary">Add Service</button>
+        </form>
+    </div>
+</div>
+
+<!-- ✨ Edit Service Modal -->
+<div id="editServiceModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeEditServiceModal()">&times;</span>
+        <h4>Edit Service</h4>
+        <form method="POST" action="/edit_service" enctype="multipart/form-data">
+            <input type="hidden" name="id" id="edit_service_id">
+            <label>Service Title</label>
+            <input type="text" name="title" id="edit_service_title" required>
+            <label>Description</label>
+            <textarea name="description" id="edit_service_description" rows="3" required></textarea>
+            <label>Category</label>
+            <select name="category" id="edit_service_category" required>
+                <option value="">-- Select Category --</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Cleaning">Cleaning</option>
+                <option value="Skill-Based">Skill-Based</option>
+                <option value="Home Services">Home Services</option>
+                <option value="Other">Other</option>
+            </select>
+            <label>Price (₹)</label>
+            <input type="number" name="price" id="edit_service_price" min="0" required>
+            <label>Duration (in minutes)</label>
+            <input type="number" name="duration" id="edit_service_duration" min="1" required>
+            <label>Available Days</label>
+            <input type="text" name="available_days" id="edit_service_days" required>
+            <label>Service Image</label>
+            <input type="file" name="service_image" accept="image/*">
+            <div class="checkbox-label">
+                <input type="checkbox" name="instant_booking" id="edit_service_instant">
+                <label for="edit_service_instant">Enable Instant Booking</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Update Service</button>
+        </form>
+    </div>
+</div>
+
+<!-- JS -->
+<script>
+function openEditServiceModal(el) {
+    document.getElementById("editServiceModal").style.display = "flex";
+    document.getElementById("edit_service_id").value = el.dataset.id;
+    document.getElementById("edit_service_title").value = el.dataset.title;
+    document.getElementById("edit_service_description").value = el.dataset.description;
+    document.getElementById("edit_service_category").value = el.dataset.category;
+    document.getElementById("edit_service_price").value = el.dataset.price;
+    document.getElementById("edit_service_duration").value = el.dataset.duration;
+    document.getElementById("edit_service_days").value = el.dataset.days;
+    document.getElementById("edit_service_instant").checked = el.dataset.instant === "true";
+}
+function closeEditServiceModal() {
+    document.getElementById("editServiceModal").style.display = "none";
+}
+function openProfilePopup() {
+    document.getElementById('profilePopup').style.display = 'flex';
+}
+function closeProfilePopup() {
+    document.getElementById('profilePopup').style.display = 'none';
+}
+function openAddServiceModal() {
+    document.getElementById('addServiceModal').style.display = 'flex';
+}
+function closeAddServiceModal() {
+    document.getElementById('addServiceModal').style.display = 'none';
+}
+document.addEventListener('keydown', function (event) {
+    if (event.key === "Escape") {
+        closeProfilePopup();
+        closeAddServiceModal();
+        closeEditServiceModal();
+    }
+});
+window.onclick = function (event) {
+    if (event.target.id === "profilePopup") closeProfilePopup();
+    if (event.target.id === "addServiceModal") closeAddServiceModal();
+    if (event.target.id === "editServiceModal") closeEditServiceModal();
+};
+window.addEventListener("load", function () {
+    const showPopup = "{{ show_popup | tojson }}";
+    if (showPopup === "true") openProfilePopup();
+});
+</script>
+{% endblock %}

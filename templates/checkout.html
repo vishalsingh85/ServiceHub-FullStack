@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Checkout - ServiceHub{% endblock %}
+{% block content %}
+
+<style>
+.checkout-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    background: linear-gradient(145deg, #d6e4f0, #f0f4fa);
+}
+.checkout-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    padding: 2rem;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+.checkout-card h2 {
+    margin-bottom: 1rem;
+    color: #333;
+}
+.qr-image {
+    width: 200px;
+    height: 200px;
+    margin: 1rem auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.upi-text {
+    font-size: 1rem;
+    background: #eef1f6;
+    padding: 0.5rem;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    display: inline-block;
+}
+.input-utrn {
+    margin-top: 1rem;
+}
+.input-utrn input {
+    padding: 0.6rem;
+    width: 80%;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+.input-utrn button {
+    margin-top: 1rem;
+    padding: 0.6rem 1.5rem;
+    border: none;
+    background-color: #2b8eff;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.input-utrn button:hover {
+    background-color: #166dd3;
+}
+</style>
+
+<div class="checkout-container">
+    <div class="checkout-card">
+        <h2>Pay with UPI to complete your booking</h2>
+
+        <!-- Replace this with your actual QR image -->
+        <img src="{{ url_for('static', filename='images/your_qr_code.png') }}" alt="QR Code" class="qr-image">
+
+        <div class="upi-text">
+            <strong>Pay to:</strong> vishal.k006@ptaxis<br>
+            <strong>Amount:</strong> ₹{{ amount }}
+        </div>
+
+        <form method="POST" action="{{ url_for('submit_utr') }}" class="input-utrn">
+            <input type="text" name="utr" placeholder="Enter UTR / Transaction ID" required>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
